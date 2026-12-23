@@ -112,8 +112,8 @@ document.getElementById("loginForm")
  e.preventDefault();
  pesan.textContent="Memeriksa akun...";
  const {data,error}=await db.auth.signInWithPassword({
-  email:document.getElementById("ksuabdikarya01@gmail.com").value,
-  password:document.getElementById("Winto1230").value
+  email:document.getElementById("Email").value,
+  password:document.getElementById("Password").value
  });
 
  if(error){
