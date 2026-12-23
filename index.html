@@ -84,15 +84,36 @@ async function tampilkanDashboard(user){
 
  
 if(error){
-  console.error("Error profil:", error);
-  pesan.textContent="Gagal memuat profil: " + error.message;
+
+const user = data.user;
+
+if (!user) {
+  pesan.textContent = "Data akun tidak ditemukan.";
   return;
 }
 
-if(!profil){
-  pesan.textContent="Data profil kosong.";
+const { data: profil, error: errProfil } = await db
+  .from("profiles")
+  .select("nama_lengkap,role")
+  .eq("id", user.id)
+  .single();
+
+if (errProfil) {
+  console.error("Error profil:", errProfil);
+  pesan.textContent = "Gagal memuat profil: " + errProfil.message;
   return;
 }
+
+if (!profil) {
+  pesan.textContent = "Data profil kosong.";
+  return;
+}
+
+login.style.display = "none";
+dashboard.style.display = "block";
+document.getElementById("nama").textContent = profil.nama_lengkap;
+document.getElementById("jabatan").textContent = "Hak akses: " + profil.role;
+
 
 
  login.style.display="none";
